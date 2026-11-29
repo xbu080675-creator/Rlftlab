@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-28T11:47:37+00:00",
+  "updatedAt": "2026-11-29T11:57:45+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -144,6 +144,24 @@
       "management": [],
       "staff": [
         {
+          "name": "Lancer",
+          "realName": "Jeongheum Han",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Grizzly",
+          "realName": "Seunghoon Jo",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Berr",
+          "realName": "Junmin Lee",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
           "name": "Rather",
           "realName": "Hyoungsub Shin",
           "role": "COACHING_STAFF",
@@ -152,6 +170,12 @@
         {
           "name": "Lira",
           "realName": "Taeyou Nam",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Key",
+          "realName": "Hangi Ki",
           "role": "COACHING_STAFF",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
@@ -471,7 +495,26 @@
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ],
-      "staff": []
+      "staff": [
+        {
+          "name": "Jaehyuk",
+          "realName": "Jaehyuk Kwon",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Nevid",
+          "realName": "Min Woo Park",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Solid",
+          "realName": "Hyunseo Nam",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ]
     },
     "EDWARDGAMING": {
       "name": "EDWARD GAMING",
@@ -921,6 +964,26 @@
         }
       ],
       "staff": []
+    },
+    "GENG": {
+      "name": "Gen.G",
+      "short": "",
+      "page": "",
+      "aliases": [
+        "Gen.G"
+      ],
+      "regions": [
+        "KR"
+      ],
+      "management": [],
+      "staff": [
+        {
+          "name": "Ryu",
+          "realName": "Sangwook Yoo",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ]
     },
     "GIANTX": {
       "name": "GIANTX",
@@ -2259,7 +2322,7 @@
     },
     "T1": {
       "name": "T1",
-      "short": "",
+      "short": "T1",
       "page": "",
       "aliases": [
         "T1"
@@ -2270,12 +2333,25 @@
       "management": [
         {
           "name": "T1 官方战队联系人",
-          "realName": "mun@t1.gg",
+          "realName": "becker@t1.gg",
           "role": "TEAM_CONTACT",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ],
-      "staff": []
+      "staff": [
+        {
+          "name": "Roach",
+          "realName": "Kanghee Kim",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Easyhoon",
+          "realName": "Jihoon Lee",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ]
     },
     "TEAMGROMP": {
       "name": "Team Gromp",
