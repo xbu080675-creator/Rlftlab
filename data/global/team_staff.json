@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-01T21:07:01+00:00",
+  "updatedAt": "2026-12-03T02:19:20+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -2187,6 +2187,26 @@
         {
           "name": "Shifters 官方战队联系人",
           "realName": "Mathieu Débonnaire <debonnaire@bdsesport.com>",
+          "role": "TEAM_CONTACT",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ],
+      "staff": []
+    },
+    "SHOPIFYREBELLION": {
+      "name": "Shopify Rebellion",
+      "short": "",
+      "page": "",
+      "aliases": [
+        "Shopify Rebellion"
+      ],
+      "regions": [
+        "AME"
+      ],
+      "management": [
+        {
+          "name": "Shopify Rebellion 官方战队联系人",
+          "realName": "David Han<david.han@shopify.com>",
           "role": "TEAM_CONTACT",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
