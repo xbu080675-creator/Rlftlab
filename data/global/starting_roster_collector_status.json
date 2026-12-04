@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T19:35:31Z",
+  "updatedAt": "2026-12-04T10:03:40Z",
   "sourceCount": 10,
   "freshEvidence": 0,
   "diagnostics": [
@@ -29,7 +29,11 @@
     "LEC: transport=x_syndication:posts=6",
     "LCS: browser_stage=LCS: browser_posts=0 cached_media=0",
     "LCS: adapter=MATCH_TARGET_LINEUP ocr_budget posts=6/12 images_per_post<=2 timeout=10s basis=LOW_CONFIDENCE,LOW_CONFIDENCE,LOW_CONFIDENCE",
-    "LCS: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng psm=11 size=561x106->561x106 words=11 text='498%, ce DSG scarra @ and 16 others followed you 2m'",
+    "LCS: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng psm=11 size=1080x1350->1080x1350 words=11 text='4 “@ | mt ) a \"ss IMMACULATE GRID #1 $$'",
+    "LCS: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng psm=11 size=1080x1350->1080x1350 words=11 text='4 “@ | mt ) a \"ss IMMACULATE GRID #1 $$'",
+    "LCS: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng psm=11 size=1080x1350->1080x1350 words=11 text='4 “@ | mt ) a \"ss IMMACULATE GRID #1 $$'",
+    "LCS: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng psm=11 size=1080x1350->1080x1350 words=11 text='4 “@ | mt ) a \"ss IMMACULATE GRID #1 $$'",
+    "LCS: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng psm=11 size=1080x1350->1080x1350 words=11 text='4 “@ | mt ) a \"ss IMMACULATE GRID #1 $$'",
     "LCS: transport=x_syndication:posts=6",
     "LCP: browser_stage=LCP: browser_posts=0 cached_media=0",
     "LCP: adapter=MATCH_TARGET_LINEUP ocr_budget posts=6/14 images_per_post<=2 timeout=10s basis=MATCH_TARGET_MEDIA,MATCH_TARGET_MEDIA,MATCH_TARGET_MEDIA",
