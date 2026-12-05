@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-04T04:18:16+00:00",
+  "updatedAt": "2026-12-05T11:58:51+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -409,26 +409,6 @@
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ]
-    },
-    "DIGNITAS": {
-      "name": "Dignitas",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "Dignitas"
-      ],
-      "regions": [
-        "AME"
-      ],
-      "management": [
-        {
-          "name": "Dignitas 官方战队联系人",
-          "realName": "Jonathon McDaniel <jonathon@dignitas.gg>",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": []
     },
     "DNSOOPERS": {
       "name": "DN SOOPers",
@@ -1784,6 +1764,26 @@
         {
           "name": "ORS 官方战队联系人",
           "realName": "hungsiuyip32@gmail.com",
+          "role": "TEAM_CONTACT",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ],
+      "staff": []
+    },
+    "OPTIC": {
+      "name": "OpTic",
+      "short": "",
+      "page": "",
+      "aliases": [
+        "OpTic"
+      ],
+      "regions": [
+        "AME"
+      ],
+      "management": [
+        {
+          "name": "OpTic 官方战队联系人",
+          "realName": "Jonathon McDaniel <jonathon.mcdaniel@opticgaming.com>",
           "role": "TEAM_CONTACT",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
