@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "initialized": true,
   "initializedAt": "2026-09-09T02:02:31Z",
-  "lastRunAt": "2026-11-10T14:58:24Z",
+  "lastRunAt": "2026-12-05T07:56:48Z",
   "seen": {
     "AL": [],
     "BLG": [],
@@ -15,7 +15,9 @@
     "LGD": [
       "27f011d7dc7d509a837d5edb"
     ],
-    "EDG": [],
+    "EDG": [
+      "b045477c7826d5bf867555f8"
+    ],
     "TT": [],
     "IG": [],
     "LNG": [],
@@ -64,6 +66,17 @@
       "title": "LGD电子竞技俱乐部的微博_微博",
       "url": "https://www.weibo.com/teamlgd",
       "published": "Mon, 09 Nov 2026 23:13:00 GMT",
+      "autoApplied": false,
+      "changes": [],
+      "needsReview": true
+    },
+    {
+      "id": "b045477c7826d5bf867555f8",
+      "team": "EDG",
+      "detectedAt": "2026-12-05T07:56:48Z",
+      "title": "EDG电子竞技俱乐部的微博_微博",
+      "url": "https://weibo.com/edgteam",
+      "published": "Sat, 05 Dec 2026 01:43:00 GMT",
       "autoApplied": false,
       "changes": [],
       "needsReview": true
