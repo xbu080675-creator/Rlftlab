@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-06T11:56:06+00:00",
+  "updatedAt": "2026-12-07T13:28:56+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -43,33 +43,6 @@
         }
       ],
       "staff": []
-    },
-    "BARÇAESPORTS": {
-      "name": "Barça Esports",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "Barça Esports"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [
-        {
-          "name": "Barça Esports 官方战队联系人",
-          "realName": "jordi.guarte@studios.fcbarcelona.cat",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "Jandro",
-          "realName": "Alejandro Fernández Valdés",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
     },
     "BEIJINGJDGESPORTS": {
       "name": "Beijing JDG Esports",
@@ -133,34 +106,24 @@
     },
     "BNKFEARX": {
       "name": "BNK FEARX",
-      "short": "",
+      "short": "BFX",
       "page": "",
       "aliases": [
+        "BFX",
         "BNK FEARX"
       ],
       "regions": [
         "KR"
       ],
-      "management": [],
+      "management": [
+        {
+          "name": "BFX 官方战队联系人",
+          "realName": "wendy@fearx.gg",
+          "role": "TEAM_CONTACT",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ],
       "staff": [
-        {
-          "name": "Lancer",
-          "realName": "Jeongheum Han",
-          "role": "COACHING_STAFF",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        },
-        {
-          "name": "Grizzly",
-          "realName": "Seunghoon Jo",
-          "role": "COACHING_STAFF",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        },
-        {
-          "name": "Berr",
-          "realName": "Junmin Lee",
-          "role": "COACHING_STAFF",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        },
         {
           "name": "Rather",
           "realName": "Hyoungsub Shin",
@@ -456,46 +419,6 @@
         }
       ]
     },
-    "DPLUSKIA": {
-      "name": "Dplus Kia",
-      "short": "DK",
-      "page": "",
-      "aliases": [
-        "DK",
-        "Dplus Kia"
-      ],
-      "regions": [
-        "KR"
-      ],
-      "management": [
-        {
-          "name": "DK 官方战队联系人",
-          "realName": "rain@dpluskia.gg",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "Jaehyuk",
-          "realName": "Jaehyuk Kwon",
-          "role": "COACHING_STAFF",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        },
-        {
-          "name": "Nevid",
-          "realName": "Min Woo Park",
-          "role": "COACHING_STAFF",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        },
-        {
-          "name": "Solid",
-          "realName": "Hyunseo Nam",
-          "role": "COACHING_STAFF",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
-    },
     "EDWARDGAMING": {
       "name": "EDWARD GAMING",
       "short": "",
@@ -656,33 +579,6 @@
         }
       ],
       "staff": []
-    },
-    "FALKEESPORTS": {
-      "name": "Falke Esports",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "Falke Esports"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [
-        {
-          "name": "Falke Esports 官方战队联系人",
-          "realName": "rafael.b@falke.pro",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "Murci",
-          "realName": "Alejandro Carrillo Onieva",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
     },
     "FAST8": {
       "name": "Fast8",
@@ -947,19 +843,39 @@
     },
     "GENG": {
       "name": "Gen.G",
-      "short": "",
+      "short": "GEN",
       "page": "",
       "aliases": [
+        "GEN",
         "Gen.G"
       ],
       "regions": [
         "KR"
       ],
-      "management": [],
+      "management": [
+        {
+          "name": "GEN 官方战队联系人",
+          "realName": "hshan@geng.gg",
+          "role": "TEAM_CONTACT",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ],
       "staff": [
         {
           "name": "Ryu",
           "realName": "Sangwook Yoo",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Duke",
+          "realName": "Hoseong Lee",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Nova",
+          "realName": "Chanho Park",
           "role": "COACHING_STAFF",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
@@ -1077,16 +993,36 @@
     },
     "HANWHALIFEESPORTS": {
       "name": "Hanwha Life Esports",
-      "short": "",
+      "short": "HLE",
       "page": "",
       "aliases": [
+        "HLE",
         "Hanwha Life Esports"
       ],
       "regions": [
         "KR"
       ],
-      "management": [],
+      "management": [
+        {
+          "name": "HLE 官方战队联系人",
+          "realName": "rohjaeyoon@hanwha.com",
+          "role": "TEAM_CONTACT",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ],
       "staff": [
+        {
+          "name": "Life",
+          "realName": "Jungmin Kim",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Sonstar",
+          "realName": "Seungik Son",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
         {
           "name": "Mowgli",
           "realName": "Jaeha Lee",
@@ -1097,39 +1033,6 @@
           "name": "Sensation",
           "realName": "Donghyun Kim",
           "role": "COACHING_STAFF",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
-    },
-    "HERETICSACADEMY": {
-      "name": "Heretics Academy",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "Heretics Academy"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [
-        {
-          "name": "Heretics Academy 官方战队联系人",
-          "realName": "arnau@teamheretics.com",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "Kamikaze",
-          "realName": "Óscar Pedrosa González",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        },
-        {
-          "name": "Dan",
-          "realName": "Daniel Simon Hockley",
-          "role": "COACH",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ]
@@ -1341,7 +1244,7 @@
     },
     "KRX": {
       "name": "KRX",
-      "short": "KRX",
+      "short": "",
       "page": "",
       "aliases": [
         "KRX"
@@ -1349,15 +1252,21 @@
       "regions": [
         "KR"
       ],
-      "management": [
+      "management": [],
+      "staff": [
         {
-          "name": "KRX 官方战队联系人",
-          "realName": "ccarter@drx.gg",
-          "role": "TEAM_CONTACT",
+          "name": "Helper",
+          "realName": "Youngjae Kwon",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Fury",
+          "realName": "Jinyong Lee",
+          "role": "COACHING_STAFF",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
-      ],
-      "staff": []
+      ]
     },
     "KTROLSTER": {
       "name": "kt Rolster",
@@ -1388,6 +1297,18 @@
         {
           "name": "Museong",
           "realName": "Museong Kim",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Zzus",
+          "realName": "Junsu Jang",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Zero",
+          "realName": "Yoon Kyungsup",
           "role": "COACHING_STAFF",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
@@ -1705,15 +1626,23 @@
     },
     "NSREDFORCE": {
       "name": "NS REDFORCE",
-      "short": "",
+      "short": "NS",
       "page": "",
       "aliases": [
+        "NS",
         "NS REDFORCE"
       ],
       "regions": [
         "KR"
       ],
-      "management": [],
+      "management": [
+        {
+          "name": "NS 官方战队联系人",
+          "realName": "david.kim@ns-esports.com",
+          "role": "TEAM_CONTACT",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ],
       "staff": [
         {
           "name": "DanDy",
@@ -1724,6 +1653,12 @@
         {
           "name": "Chelly",
           "realName": "Seongjin Park",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Lyn",
+          "realName": "Dabin Kim",
           "role": "COACHING_STAFF",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
@@ -2368,6 +2303,24 @@
         {
           "name": "Easyhoon",
           "realName": "Jihoon Lee",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Umti",
+          "realName": "Seonghyun Um",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "DooTi",
+          "realName": "Duseong Choi",
+          "role": "COACHING_STAFF",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Nagne",
+          "realName": "Sangmoon Kim",
           "role": "COACHING_STAFF",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
