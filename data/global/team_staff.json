@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-07T13:28:56+00:00",
+  "updatedAt": "2026-12-08T14:28:23+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -418,6 +418,27 @@
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ]
+    },
+    "DPLUSKIA": {
+      "name": "Dplus Kia",
+      "short": "DK",
+      "page": "",
+      "aliases": [
+        "DK",
+        "Dplus Kia"
+      ],
+      "regions": [
+        "KR"
+      ],
+      "management": [
+        {
+          "name": "DK 官方战队联系人",
+          "realName": "rain@dpluskia.gg",
+          "role": "TEAM_CONTACT",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ],
+      "staff": []
     },
     "EDWARDGAMING": {
       "name": "EDWARD GAMING",
@@ -1244,7 +1265,7 @@
     },
     "KRX": {
       "name": "KRX",
-      "short": "",
+      "short": "KRX",
       "page": "",
       "aliases": [
         "KRX"
@@ -1252,7 +1273,14 @@
       "regions": [
         "KR"
       ],
-      "management": [],
+      "management": [
+        {
+          "name": "KRX 官方战队联系人",
+          "realName": "ccarter@drx.gg",
+          "role": "TEAM_CONTACT",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ],
       "staff": [
         {
           "name": "Helper",
@@ -1699,26 +1727,6 @@
         {
           "name": "ORS 官方战队联系人",
           "realName": "hungsiuyip32@gmail.com",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": []
-    },
-    "OPTIC": {
-      "name": "OpTic",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "OpTic"
-      ],
-      "regions": [
-        "AME"
-      ],
-      "management": [
-        {
-          "name": "OpTic 官方战队联系人",
-          "realName": "Jonathon McDaniel <jonathon.mcdaniel@opticgaming.com>",
           "role": "TEAM_CONTACT",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
