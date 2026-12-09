@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-08T14:28:23+00:00",
+  "updatedAt": "2026-12-09T16:46:12+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -372,6 +372,26 @@
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ]
+    },
+    "DISGUISED": {
+      "name": "Disguised",
+      "short": "",
+      "page": "",
+      "aliases": [
+        "Disguised"
+      ],
+      "regions": [
+        "AME"
+      ],
+      "management": [
+        {
+          "name": "Disguised 官方战队联系人",
+          "realName": "Chris Yong <chris@disguised.gg>",
+          "role": "TEAM_CONTACT",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ],
+      "staff": []
     },
     "DNSOOPERS": {
       "name": "DN SOOPers",
