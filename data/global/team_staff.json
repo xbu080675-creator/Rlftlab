@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-11T19:36:20+00:00",
+  "updatedAt": "2026-12-12T18:15:52+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -1711,6 +1711,26 @@
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ]
+    },
+    "OG": {
+      "name": "OG",
+      "short": "",
+      "page": "",
+      "aliases": [
+        "OG"
+      ],
+      "regions": [
+        "AME"
+      ],
+      "management": [
+        {
+          "name": "OG 官方战队联系人",
+          "realName": "Jonathon Mcdaniel <jonathon.mcdaniel@opticgaming.com>",
+          "role": "TEAM_CONTACT",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ],
+      "staff": []
     },
     "OHMYGOD": {
       "name": "Oh My God",
