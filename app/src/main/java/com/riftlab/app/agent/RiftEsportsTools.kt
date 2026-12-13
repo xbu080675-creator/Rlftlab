@@ -6,6 +6,11 @@ import com.riftlab.app.data.MatchDetailRepository
 import com.riftlab.app.data.MatchDetailKey
 import com.riftlab.app.data.MatchSessionStore
 import com.riftlab.app.data.MatchTimelineStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
+import java.time.Instant
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -21,9 +26,9 @@ object RiftEsportsTools {
     private fun string(description: String) = mapOf("type" to "string", "description" to description, "maxLength" to 160)
     private val limit = mapOf("type" to "integer", "minimum" to 1, "maximum" to 50)
     val catalog = listOf(
-        tool("esports_schedule", "查询 RiftLab 已同步的职业赛事赛程。返回比赛稳定 ID、时间、队伍和比分；未同步时返回缺失状态。", mapOf("league" to string("联赛名称，可省略"), "limit" to limit)),
-        tool("esports_match_evidence", "读取指定比赛已同步的赛后数据和 BP。只能使用赛事赛程返回的 match_id；没有证据时明确返回缺失，不推测。", mapOf("match_id" to string("稳定赛事 ID")), listOf("match_id")),
-        tool("esports_timelines", "列出本机已归档的职业比赛时间线及 game_id，用于赛后复盘。", mapOf("limit" to limit)),
+        tool("esports_schedule", "主动同步并查询职业赛事；查询战队最近比赛时传 team、best_of、completed_only，不要限制 league，避免漏掉国际赛事。按完成时间从新到旧返回；syncing 时重试，不要用空时间线代替赛程。覆盖范围是当前赛程窗口，不保证全部历史。", mapOf("league" to string("联赛名称或 slug，可省略"), "team" to string("战队简称、名称或 ID，例如 BLG"), "best_of" to mapOf("type" to "integer", "enum" to listOf(1,3,5)), "completed_only" to mapOf("type" to "boolean"), "limit" to limit)),
+        tool("esports_match_evidence", "主动从现有赛事数据源获取指定比赛赛后数据和 BP，无需打开比赛页面。使用 esports_schedule 返回的 match_id。syncing 时用相同 ID 重试；缺失数据不可推测。", mapOf("match_id" to string("稳定赛事 ID")), listOf("match_id")),
+        tool("esports_timelines", "仅列出本机实际捕获并归档的小局时间线；全新安装为空是正常的。查询历史 BP 应使用 esports_match_evidence，而非此工具。", mapOf("limit" to limit)),
         tool("esports_timeline", "读取指定已归档小局的时间线事件。返回来源和证据等级，支持分页；不推测未记录的选手行为。", mapOf("game_id" to string("时间线返回的 game_id"), "offset" to mapOf("type" to "integer", "minimum" to 0, "maximum" to 600), "limit" to limit), listOf("game_id"))
     )
     fun handles(name: String) = catalog.any { it["name"] == name }
@@ -44,7 +49,7 @@ object RiftEsportsTools {
     fun call(context: Context, name: String, args: Map<String, Any?>): String {
         require(handles(name)) { "unknown esports tool" }
         val allowed = when(name) {
-            "esports_schedule" -> setOf("league", "limit")
+            "esports_schedule" -> setOf("league", "team", "best_of", "completed_only", "limit")
             "esports_match_evidence" -> setOf("match_id")
             "esports_timelines" -> setOf("limit")
             else -> setOf("game_id", "offset", "limit")
@@ -53,12 +58,36 @@ object RiftEsportsTools {
         RiftLabApplication.initializeEngine(context)
         return when(name) {
             "esports_schedule" -> {
-                val state = MatchSessionStore.scheduleCenter.value
                 val league = if ("league" in args) requiredId(args, "league") else null
-                val matches = state.matches.filter { league == null || it.league.equals(league, true) }
+                val team = if ("team" in args) requiredId(args, "team") else null
+                val bestOf = if ("best_of" in args) integer(args, "best_of", 5, 1..5).also { require(it in listOf(1,3,5)) } else null
+                val completedOnly = if ("completed_only" in args) args["completed_only"] as? Boolean ?: error("invalid completed_only") else false
                 val n = integer(args, "limit", 20, 1..50)
-                result(if (state.lastRefreshEpochMs <= 0) "not_synced" else if (matches.isEmpty()) "no_matches" else "available")
+                val state = runBlocking(Dispatchers.IO) {
+                    withTimeoutOrNull(25_000L) {
+                        MatchSessionStore.scheduleCenter.first { it.lastRefreshEpochMs > 0 }
+                    } ?: MatchSessionStore.scheduleCenter.value
+                }
+                fun token(value: String) = value.uppercase().filter { it.isLetterOrDigit() }
+                val matches = state.matches.filter { match ->
+                    (league == null || match.league.equals(league, true) || match.leagueSlug.equals(league, true)) &&
+                    (team == null || match.teams.any { t -> listOf(t.id, t.code, t.name, t.slug).any { token(it) == token(team) } }) &&
+                    (bestOf == null || match.bestOf == bestOf) &&
+                    (!completedOnly || com.riftlab.app.data.MatchSessionStore.schedulePhase(match) == com.riftlab.app.data.ScheduleMatchPhase.COMPLETED)
+                }.let { rows ->
+                    if (completedOnly || team != null) rows.sortedByDescending { runCatching { Instant.parse(it.startTimeIso) }.getOrDefault(Instant.MIN) } else rows
+                }
+                val status = when {
+                    state.lastRefreshEpochMs <= 0 -> "syncing"
+                    state.matches.isEmpty() -> "source_empty"
+                    matches.isEmpty() -> "no_matches_in_window"
+                    else -> "available"
+                }
+                result(status)
                     .put("updated_at_ms", state.lastRefreshEpochMs)
+                    .put("provider_status", state.statusMessage)
+                    .put("retryable", status == "syncing" || status == "source_empty")
+                    .put("coverage", "recent schedule window, not exhaustive historical archive")
                     .put("total_matching", matches.size)
                     .put("source", "RiftLab schedule center")
                     .put("matches", array(matches.take(n).map { match ->
@@ -73,14 +102,19 @@ object RiftEsportsTools {
             }
             "esports_match_evidence" -> {
                 val id = requiredId(args, "match_id")
-                val detail = MatchDetailRepository.state.value
-                if (detail.key?.stableId != id || detail.loading) {
-                    result("not_available").put("match_id", id)
-                        .put("reason", "No matching loaded detail; this tool does not change the viewing target.")
+                val match = MatchSessionStore.scheduleCenter.value.matches.firstOrNull { MatchDetailKey.from(it).stableId == id }
+                val detail = if (match == null) null else runBlocking(Dispatchers.IO) { MatchDetailRepository.queryForAgent(match) }
+                if (detail == null) {
+                    result(if (match == null) "unknown_match_id" else "syncing").put("match_id", id)
+                        .put("retryable", match != null)
+                        .put("reason", if (match == null) "Query esports_schedule for a current stable ID." else "Provider retrieval is running; retry the same match_id.")
                 } else {
                     val series = detail.series
                     result(if (series == null && detail.drafts.isEmpty()) "not_available" else "available")
                         .put("match_id", id).put("updated_at_ms", detail.updatedAtEpochMs)
+                        .put("provider_status", detail.status)
+                        .put("draft_coverage", detail.drafts.size)
+                        .put("expected_games", detail.series?.games?.size ?: (match?.teams?.sumOf { it.gameWins } ?: 0))
                         .put("series", series?.let {
                             JSONObject().put("team_a", it.teamA).put("team_b", it.teamB)
                                 .put("score_a", it.scoreA).put("score_b", it.scoreB).put("finished", it.seriesFinished)

@@ -1,6 +1,10 @@
 package com.riftlab.app.data
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -94,6 +98,8 @@ object MatchDetailRepository {
     private val teamAssetProvider = RiotTeamAssetProvider()
     private val resolverMutex = Mutex()
     private val cache = linkedMapOf<String, MatchDetailState>()
+    private val agentLoads = mutableMapOf<String, Deferred<MatchDetailState>>()
+    private val cacheLock = Any()
     private var loadJob: Job? = null
 
     private val _state = MutableStateFlow(MatchDetailState())
@@ -101,7 +107,7 @@ object MatchDetailRepository {
 
     fun open(match: ScheduledEsportsMatch, forceRefresh: Boolean = false) {
         val key = MatchDetailKey.from(match)
-        val cached = cache[key.stableId]
+        val cached = synchronized(cacheLock) { cache[key.stableId] }
         if (!forceRefresh && cached != null) {
             _state.value = cached.copy(key = key)
             return
@@ -109,6 +115,39 @@ object MatchDetailRepository {
 
         loadJob?.cancel()
         loadJob = scope.launch {
+            val final = loadDetail(match) { _state.value = it }
+            synchronized(cacheLock) { cache[key.stableId] = final }
+            _state.value = final
+        }
+    }
+
+    /** Independent historical read, never changes UI selection or cancels a UI request.
+     * A slow provider job continues after the bounded tool response; repeat the same ID to poll.
+     */
+    suspend fun queryForAgent(match: ScheduledEsportsMatch): MatchDetailState? {
+        val id = MatchDetailKey.from(match).stableId
+        val job = synchronized(cacheLock) {
+            val cached = cache[id]
+            if (cached != null && !cached.loading &&
+                (cached.drafts.isNotEmpty() || cached.series != null ||
+                 System.currentTimeMillis() - cached.updatedAtEpochMs < 60_000L)) return cached
+            agentLoads[id] ?: scope.async(start = CoroutineStart.LAZY) {
+                val final = loadDetail(match) {}
+                synchronized(cacheLock) { cache[id] = final }
+                final
+            }.also { deferred ->
+                agentLoads[id] = deferred
+                deferred.invokeOnCompletion {
+                    synchronized(cacheLock) { if (agentLoads[id] === deferred) agentLoads.remove(id) }
+                }
+                deferred.start()
+            }
+        }
+        return withTimeoutOrNull(25_000L) { job.await() }
+    }
+
+    private suspend fun loadDetail(match: ScheduledEsportsMatch, publishBase: (MatchDetailState) -> Unit): MatchDetailState {
+            val key = MatchDetailKey.from(match)
             val matchWithRiotAssets = runCatching { enrichTeamImages(match) }.getOrDefault(match)
             val phase = MatchSessionStore.schedulePhase(matchWithRiotAssets)
             val base = MatchDetailState(
@@ -123,12 +162,8 @@ object MatchDetailRepository {
                 },
                 updatedAtEpochMs = System.currentTimeMillis()
             )
-            _state.value = base
-
-            if (phase != ScheduleMatchPhase.COMPLETED) {
-                cache[key.stableId] = base
-                return@launch
-            }
+            publishBase(base)
+            if (phase != ScheduleMatchPhase.COMPLETED) return base
 
             val lplMatch = isLplMatch(matchWithRiotAssets)
             val result: Result<CompletedSeriesSnapshot?> = if (lplMatch) {
@@ -200,9 +235,7 @@ object MatchDetailRepository {
                 errorMessage = result.exceptionOrNull()?.message,
                 updatedAtEpochMs = System.currentTimeMillis()
             )
-            cache[key.stableId] = finalState
-            _state.value = finalState
-        }
+            return finalState
     }
 
     fun refresh() {

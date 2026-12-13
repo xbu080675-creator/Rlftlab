@@ -127,6 +127,13 @@ android {
             }
         })
         else if (call.name == DiagnosticsTool.NAME) PhoneCallWork({ call.run() })''')
+    # Start the data engine as soon as the authenticated Harness phone bridge starts,
+    # not only when the first model tool call arrives. Keep the startup off the UI thread.
+    replace(phone, 'PhoneGuest.writeFiles(rootfs, app.assets.open("phone/skills.mjs").bufferedReader().use { it.readText() })',
+            '''Thread({
+                runCatching { com.riftlab.app.RiftLabApplication.initializeEngine(app) }
+            }, "riftlab-data-warmup").apply { isDaemon = true; start() }
+            PhoneGuest.writeFiles(rootfs, app.assets.open("phone/skills.mjs").bufferedReader().use { it.readText() })''')
     print(f"Prepared pinned Flutter host at {dest}. This is a migration workspace, not a verified APK.")
 
 if __name__ == "__main__":
