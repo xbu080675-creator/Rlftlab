@@ -122,7 +122,7 @@ android {
     replace(slim, "state = SlimModeState(hidden: hidden, loaded: true);",
             "state = SlimModeState(hidden: {...hidden, ...SlimFeature.values}, loaded: true);")
     replace(slim, "Future<void> set(Set<SlimFeature> hidden) async {",
-            "Future<void> set(Set<SlimFeature> hidden) async {\\n    hidden = {...hidden, ...SlimFeature.values};")
+            "Future<void> set(Set<SlimFeature> hidden) async {\n    hidden = {...hidden, ...SlimFeature.values};")
     host_manifest = android / "app/src/main/AndroidManifest.xml"
     replace(host_manifest, '<data android:scheme="dshgo" />', '<data android:scheme="riftlab" />')
     # Register read-only tools with the existing authenticated phone MCP transport, without

@@ -73,6 +73,9 @@ jobs:
         run: |
           python3 -m py_compile agent-host/prepare.py
           python3 agent-host/prepare.py "$RUNNER_TEMP/riftlab-agent-host"
+      - name: Parse generated Dart product overrides before runtime build
+        working-directory: ${{ runner.temp }}/riftlab-agent-host
+        run: dart format --output=none app/lib/state/slim_mode_state.dart app/lib/update/update_config.dart
       - name: Configure Gradle heap for merged APK packaging
         working-directory: ${{ runner.temp }}/riftlab-agent-host/app/android
         shell: bash
