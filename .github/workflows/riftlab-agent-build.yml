@@ -1,0 +1,89 @@
+name: RiftLab Agent ARM64
+on:
+  push:
+    branches: ['refactor/riftlab-agent']
+    paths:
+      - 'agent-host/**'
+      - 'app/src/**'
+      - 'app/build.gradle.kts'
+      - '.github/workflows/riftlab-agent-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: riftlab-agent-arm64
+  cancel-in-progress: true
+
+env:
+  TZ: Asia/Shanghai
+  FLUTTER_VERSION: '3.47.7'
+  NODE_VERSION: '24.22.1'
+  DSH_MAVEN_MIRRORS: '0'
+  RUNTIME_LAYERS: '0'
+  COMPRESS: xz
+  GRADLE_OPTS: -Xmx2560m -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=2
+  DSH_BETA_TOKEN_FILE: ''
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: android-actions/setup-android@v3
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Materialize pinned Kiko host and RiftLab engine
+        run: |
+          python3 -m py_compile agent-host/prepare.py
+          python3 agent-host/prepare.py "$RUNNER_TEMP/riftlab-agent-host"
+      - name: Install pinned Android toolchain
+        run: |
+          set -euo pipefail
+          host="$RUNNER_TEMP/riftlab-agent-host"
+          ndk=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["ndkVersion"])' "$host/runtime/tawcroot/source.json")
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;$ndk"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
+      - name: Restore runtime downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/riftlab-agent-host/runtime/.cache
+          key: riftlab-kiko-runtime-5f8d072-arm64
+      - name: Build bundled Harness runtime
+        working-directory: ${{ runner.temp }}/riftlab-agent-host
+        run: bash runtime/build-runtime.sh arm64-v8a
+      - name: Build installable arm64 APK
+        working-directory: ${{ runner.temp }}/riftlab-agent-host
+        run: |
+          bash tooling/build-apk.sh -f arm64 --no-companion --no-star --keep-daemon --build-name 2.0.0
+      - name: Verify APK identity and signing, stage artifact
+        run: |
+          set -euo pipefail
+          apk="$RUNNER_TEMP/riftlab-agent-host/app/build/app/outputs/flutter-apk/app-arm64-release.apk"
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          "$tools/aapt2" dump badging "$apk" | grep -F "package: name='com.riftlab.app.agent'"
+          "$tools/apksigner" verify --print-certs "$apk"
+          mkdir -p "$RUNNER_TEMP/riftlab-agent-output"
+          cp "$apk" "$RUNNER_TEMP/riftlab-agent-output/RiftLab-Agent-2.0.0-arm64.apk"
+          cd "$RUNNER_TEMP/riftlab-agent-output"
+          sha256sum *.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RiftLab-Agent-2.0.0-arm64
+          path: ${{ runner.temp }}/riftlab-agent-output/
+          if-no-files-found: error
+          retention-days: 14

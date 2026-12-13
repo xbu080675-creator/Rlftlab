@@ -3,7 +3,6 @@
 import argparse
 import base64
 import pathlib
-import re
 import shutil
 import subprocess
 
@@ -51,6 +50,7 @@ android {
         minSdk = 28
         buildConfigField("String", "VERSION_NAME", "\\"agent-migration\\"")
         buildConfigField("int", "VERSION_CODE", "94")
+        buildConfigField("String", "APPLICATION_ID", "\\"com.riftlab.app.agent\\"")
         buildConfigField("String", "GITHUB_ACCELERATOR_BASE_URLS", "\\"\\"")
     }
     buildFeatures {
@@ -96,6 +96,22 @@ android {
     replace(host_gradle, '        minSdk = 26', '        minSdk = 28')
     replace(host_gradle, 'else -> "DSH Go"', 'else -> "RiftLab Agent"')
     replace(host_gradle, 'dependencies {', 'dependencies {\n    implementation(project(":riftlab_engine"))')
+    # Keep the namespace and actual Android class names unchanged, but retarget shortcuts
+    # and prevent the inherited updater from ever offering another application's APK.
+    shortcut = android / "app/src/main/res/xml/shortcuts.xml"
+    shortcut.write_text(shortcut.read_text(encoding="utf-8").replace(
+        'android:targetPackage="io.github.ccch1mneyyy.dsh_app"',
+        'android:targetPackage="com.riftlab.app.agent"'), encoding="utf-8")
+    host_gradle.write_text(host_gradle.read_text(encoding="utf-8").replace(
+        'android:targetPackage=\\"io.github.ccch1mneyyy.dsh_app',
+        'android:targetPackage=\\"com.riftlab.app.agent'), encoding="utf-8")
+    updater = dest / "app/lib/update/update_config.dart"
+    text = updater.read_text(encoding="utf-8")
+    first = text.index("UpdateSources defaultUpdateSources() =>")
+    last = text.index(";", first) + 1
+    text = text[:first] + "UpdateSources defaultUpdateSources() => const UpdateSources(useGithubApi: false, mirrors: []);" + text[last:]
+    text = text.replace("const updateRepo = 'ccch1mneyyy/dsh-go';", "const updateRepo = 'xbu080675-creator/Rlftlab';")
+    updater.write_text(text, encoding="utf-8")
     # Register read-only tools with the existing authenticated phone MCP transport, without
     # accessibility or the foreground/UI execution path.
     phone = android / "app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/PhoneControl.kt"
