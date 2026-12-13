@@ -80,6 +80,7 @@ android {
     <application>
         <uses-native-library android:name="libvndksupport.so" android:required="false"/>
         <uses-native-library android:name="libOpenCL.so" android:required="false"/>
+        <activity android:name="com.riftlab.app.MainActivity" android:exported="false" android:theme="@style/Theme.RiftLab"/>
         <activity android:name="com.riftlab.app.ui.EntityDetailActivity" android:exported="false" android:theme="@style/Theme.RiftLab"/>
         <service android:name="com.riftlab.app.overlay.RiftOverlayService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started esports match overlay"/>
@@ -125,6 +126,64 @@ android {
             "Future<void> set(Set<SlimFeature> hidden) async {\n    hidden = {...hidden, ...SlimFeature.values};")
     host_manifest = android / "app/src/main/AndroidManifest.xml"
     replace(host_manifest, '<data android:scheme="dshgo" />', '<data android:scheme="riftlab" />')
+    # Restore the native esports workspace through an explicit user-operated host entry.
+    activity = android / "app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/MainActivity.kt"
+    replace(activity, '                "getTimeZoneId" -> result.success(TimeZone.getDefault().id)',
+            '''                "openRiftLabEsports" -> {
+                    startActivity(Intent(this, com.riftlab.app.MainActivity::class.java))
+                    result.success(null)
+                }
+                "getTimeZoneId" -> result.success(TimeZone.getDefault().id)''')
+    app_dart = dest / "app/lib/app.dart"
+    replace(app_dart, "import 'package:flutter/material.dart';",
+            "import 'package:flutter/material.dart';\\nimport 'package:flutter/services.dart';")
+    replace(app_dart, "home: widget.home ?? const RootGate(),",
+            "home: widget.home ?? const _RiftLabWorkspace(),")
+    with app_dart.open("a", encoding="utf-8") as out:
+        out.write('''
+
+class _RiftLabWorkspace extends StatelessWidget {
+  const _RiftLabWorkspace();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Material(
+          color: Theme.of(context).colorScheme.surface,
+          child: SafeArea(
+            bottom: false,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.sports_esports_outlined),
+                const SizedBox(width: 8),
+                TextButton.icon(
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  label: const Text('赛事工作台'),
+                  onPressed: () async {
+                    try {
+                      await const MethodChannel('dsh/app')
+                          .invokeMethod<void>('openRiftLabEsports');
+                    } on PlatformException catch (_) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('无法打开赛事工作台')),
+                        );
+                      }
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+        const Expanded(child: RootGate()),
+      ],
+    );
+  }
+}
+''')
     # Register read-only tools with the existing authenticated phone MCP transport, without
     # accessibility or the foreground/UI execution path.
     phone = android / "app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/PhoneControl.kt"
