@@ -7,8 +7,8 @@ import shutil
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-KIKO_URL = "https://github.com/xbu080675-creator/dsh-Go-Kiko.git"
-KIKO_REV = "5f8d072ea3cc605270a377f5a484d5458d995bd1"
+KIKO_URL = "https://github.com/ccch1mneyyy/dsh-go.git"
+KIKO_REV = "7d5a2252054e7cf033f87785322162e750b8ec74"
 
 def replace(path, old, new):
     text = path.read_text(encoding="utf-8")
@@ -112,10 +112,23 @@ android {
     text = text[:first] + "UpdateSources defaultUpdateSources() => const UpdateSources(useGithubApi: false, mirrors: []);" + text[last:]
     text = text.replace("const updateRepo = 'ccch1mneyyy/dsh-go';", "const updateRepo = 'xbu080675-creator/Rlftlab';")
     updater.write_text(text, encoding="utf-8")
+    # Keep the common visual/runtime base but hide consumer-specific modules.
+    slim = dest / "app/lib/state/slim_mode_state.dart"
+    replace(slim, "bool get on => hidden.isNotEmpty;", "bool get on => true;")
+    replace(slim, "bool shows(SlimFeature feature) => !hidden.contains(feature);",
+            "bool shows(SlimFeature feature) => false;")
+    replace(slim, "return const SlimModeState();",
+            "return SlimModeState(hidden: SlimFeature.values.toSet());")
+    replace(slim, "state = SlimModeState(hidden: hidden, loaded: true);",
+            "state = SlimModeState(hidden: {...hidden, ...SlimFeature.values}, loaded: true);")
+    replace(slim, "Future<void> set(Set<SlimFeature> hidden) async {",
+            "Future<void> set(Set<SlimFeature> hidden) async {\\n    hidden = {...hidden, ...SlimFeature.values};")
+    host_manifest = android / "app/src/main/AndroidManifest.xml"
+    replace(host_manifest, '<data android:scheme="dshgo" />', '<data android:scheme="riftlab" />')
     # Register read-only tools with the existing authenticated phone MCP transport, without
     # accessibility or the foreground/UI execution path.
     phone = android / "app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/PhoneControl.kt"
-    replace(phone, 'McpServer(PhoneToolCatalog.listJson(),', 'McpServer(PhoneToolCatalog.listJson() + com.riftlab.app.agent.RiftEsportsTools.catalog,')
+    replace(phone, 'McpServer(PhoneToolCatalog.listJson(),', 'McpServer(com.riftlab.app.agent.RiftEsportsTools.catalog,')
     replace(phone, 'if (call.name == DiagnosticsTool.NAME) PhoneCallWork({ call.run() })',
             '''if (com.riftlab.app.agent.RiftEsportsTools.handles(call.name)) PhoneCallWork({
             call.run { name, args, _ ->
@@ -127,6 +140,13 @@ android {
             }
         })
         else if (call.name == DiagnosticsTool.NAME) PhoneCallWork({ call.run() })''')
+    # Filtering the catalog is not sufficient: reject direct calls to unlisted
+    # generic phone tools too, while preserving the authenticated transport.
+    replace(phone, 'private fun unavailableTool(name: String): ToolOutput? {',
+            '''private fun unavailableTool(name: String): ToolOutput? {
+        if (!com.riftlab.app.agent.RiftEsportsTools.handles(name)) {
+            return ToolOutput("RiftLab provides esports data tools only.", isError = true)
+        }''')
     # Start the data engine as soon as the authenticated Harness phone bridge starts,
     # not only when the first model tool call arrives. Keep the startup off the UI thread.
     replace(phone, 'PhoneGuest.writeFiles(rootfs, app.assets.open("phone/skills.mjs").bufferedReader().use { it.readText() })',

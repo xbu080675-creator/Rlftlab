@@ -19,7 +19,7 @@ concurrency:
 env:
   TZ: Asia/Shanghai
   FLUTTER_VERSION: '3.47.7'
-  NODE_VERSION: '24.22.1'
+  NODE_VERSION: '24.22.3'
   DSH_MAVEN_MIRRORS: '0'
   RUNTIME_LAYERS: '0'
   COMPRESS: xz
@@ -112,7 +112,7 @@ jobs:
           path: |
             ${{ runner.temp }}/riftlab-agent-host/runtime/.cache
             ${{ runner.temp }}/riftlab-agent-host/runtime/out
-          key: riftlab-kiko-runtime-bundle-v2-5f8d072-arm64
+          key: riftlab-runtime-r16-dsh030rc1-7d5a225-arm64
       - name: Build or verify bundled Harness runtime
         working-directory: ${{ runner.temp }}/riftlab-agent-host
         run: |
@@ -144,7 +144,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          bash tooling/build-apk.sh -f arm64 --no-companion --no-star --keep-daemon --build-name 2.0.0 2>&1 | tee "$RUNNER_TEMP/riftlab-build-diagnostics/apk-build.log"
+          bash tooling/build-apk.sh -f arm64 --no-companion --no-star --keep-daemon --build-name 2.1.0 2>&1 | tee "$RUNNER_TEMP/riftlab-build-diagnostics/apk-build.log"
       - name: Collect packaging diagnostics
         if: failure()
         shell: bash
@@ -174,12 +174,12 @@ jobs:
           "$tools/aapt2" dump badging "$apk" | grep -F "package: name='com.riftlab.app.agent'"
           "$tools/apksigner" verify --print-certs "$apk"
           mkdir -p "$RUNNER_TEMP/riftlab-agent-output"
-          cp "$apk" "$RUNNER_TEMP/riftlab-agent-output/RiftLab-Agent-2.0.0-arm64.apk"
+          cp "$apk" "$RUNNER_TEMP/riftlab-agent-output/RiftLab-Agent-2.1.0-arm64.apk"
           cd "$RUNNER_TEMP/riftlab-agent-output"
           sha256sum *.apk > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: RiftLab-Agent-2.0.0-arm64
+          name: RiftLab-Agent-2.1.0-arm64
           path: ${{ runner.temp }}/riftlab-agent-output/
           if-no-files-found: error
           retention-days: 14
