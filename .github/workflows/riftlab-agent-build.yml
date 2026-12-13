@@ -34,6 +34,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Free unused runner disk space
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h "$RUNNER_TEMP"
+          # These toolchains are not used by this Android/Linux runtime build.
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/system-images
+          df -h "$RUNNER_TEMP"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -74,18 +82,66 @@ jobs:
           # the actual pinned packages, never the obsolete "tools" package.
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;36.0.0" "ndk;$ndk"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
-      - name: Restore runtime downloads
-        uses: actions/cache@v4
+      - name: Restore verified runtime cache
+        id: runtime-cache
+        uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.temp }}/riftlab-agent-host/runtime/.cache
-          key: riftlab-kiko-runtime-5f8d072-arm64
-      - name: Build bundled Harness runtime
-        working-directory: ${{ runner.temp }}/riftlab-agent-host
-        run: bash runtime/build-runtime.sh arm64-v8a
-      - name: Build installable arm64 APK
+          path: |
+            ${{ runner.temp }}/riftlab-agent-host/runtime/.cache
+            ${{ runner.temp }}/riftlab-agent-host/runtime/out
+          key: riftlab-kiko-runtime-bundle-v2-5f8d072-arm64
+      - name: Build or verify bundled Harness runtime
         working-directory: ${{ runner.temp }}/riftlab-agent-host
         run: |
-          bash tooling/build-apk.sh -f arm64 --no-companion --no-star --keep-daemon --build-name 2.0.0
+          set -euo pipefail
+          if ! python3 -I tooling/check_runtime_bundle.py arm64; then
+            bash runtime/build-runtime.sh arm64-v8a
+          fi
+          python3 -I tooling/check_runtime_bundle.py arm64
+      - name: Save verified runtime even if APK packaging later fails
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ runner.temp }}/riftlab-agent-host/runtime/.cache
+            ${{ runner.temp }}/riftlab-agent-host/runtime/out
+          key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
+      - name: Enable full Gradle failure diagnostics
+        working-directory: ${{ runner.temp }}/riftlab-agent-host
+        run: |
+          mkdir -p "$HOME/.gradle/init.d" "$RUNNER_TEMP/riftlab-build-diagnostics"
+          cat > "$HOME/.gradle/init.d/riftlab-stacktrace.gradle" <<'EOF'
+          gradle.startParameter.showStacktrace = org.gradle.api.logging.configuration.ShowStacktrace.ALWAYS_FULL
+          EOF
+          df -h "$RUNNER_TEMP"
+          free -h
+      - name: Build installable arm64 APK
+        working-directory: ${{ runner.temp }}/riftlab-agent-host
+        shell: bash
+        run: |
+          set -o pipefail
+          bash tooling/build-apk.sh -f arm64 --no-companion --no-star --keep-daemon --build-name 2.0.0 2>&1 | tee "$RUNNER_TEMP/riftlab-build-diagnostics/apk-build.log"
+      - name: Collect packaging diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/riftlab-build-diagnostics"
+          {
+            df -h
+            df -i
+            free -h
+            du -sh "$RUNNER_TEMP/riftlab-agent-host/app/build" "$HOME/.gradle" 2>/dev/null || true
+          } | tee "$RUNNER_TEMP/riftlab-build-diagnostics/resources.txt"
+          if [ -d "$HOME/.gradle/daemon" ]; then
+            find "$HOME/.gradle/daemon" -name 'daemon-*.out.log' -exec cp {} "$RUNNER_TEMP/riftlab-build-diagnostics/" \;
+          fi
+      - name: Upload diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RiftLab-Agent-build-diagnostics
+          path: ${{ runner.temp }}/riftlab-build-diagnostics/
+          retention-days: 7
       - name: Verify APK identity and signing, stage artifact
         run: |
           set -euo pipefail
