@@ -23,7 +23,7 @@ env:
   DSH_MAVEN_MIRRORS: '0'
   RUNTIME_LAYERS: '0'
   COMPRESS: xz
-  GRADLE_OPTS: -Xmx2560m -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=2
+  GRADLE_OPTS: -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=1
   DSH_BETA_TOKEN_FILE: ''
 
 jobs:
@@ -73,6 +73,29 @@ jobs:
         run: |
           python3 -m py_compile agent-host/prepare.py
           python3 agent-host/prepare.py "$RUNNER_TEMP/riftlab-agent-host"
+      - name: Configure Gradle heap for merged APK packaging
+        working-directory: ${{ runner.temp }}/riftlab-agent-host/app/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          # zipflinger reads large APK inputs into heap. The inherited 2.5 GiB
+          # limit OOMed in packageArm64Release even with >9 GiB RAM available.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("gradle.properties")
+          overrides = {
+              "org.gradle.jvmargs": "-Xmx8192m -XX:MaxMetaspaceSize=1024m -XX:ReservedCodeCacheSize=256m",
+              "org.gradle.parallel": "false",
+              "org.gradle.workers.max": "1",
+              "kotlin.daemon.jvmargs": "-Xmx1g",
+          }
+          lines = [line for line in p.read_text().splitlines()
+                   if line.partition("=")[0].strip() not in overrides]
+          lines.extend(f"{k}={v}" for k, v in overrides.items())
+          p.write_text("\n".join(lines) + "\n")
+          for key, value in overrides.items():
+              print(f"{key}={value}")
+          PY
       - name: Install pinned Android toolchain
         run: |
           set -euo pipefail
@@ -112,6 +135,7 @@ jobs:
           mkdir -p "$HOME/.gradle/init.d" "$RUNNER_TEMP/riftlab-build-diagnostics"
           cat > "$HOME/.gradle/init.d/riftlab-stacktrace.gradle" <<'EOF'
           gradle.startParameter.showStacktrace = org.gradle.api.logging.configuration.ShowStacktrace.ALWAYS_FULL
+          println("RiftLab Gradle JVM maximum heap: " + (Runtime.runtime.maxMemory() / (1024L * 1024L)) + " MiB")
           EOF
           df -h "$RUNNER_TEMP"
           free -h
