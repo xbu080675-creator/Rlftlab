@@ -136,7 +136,7 @@ android {
                 "getTimeZoneId" -> result.success(TimeZone.getDefault().id)''')
     app_dart = dest / "app/lib/app.dart"
     replace(app_dart, "import 'package:flutter/material.dart';",
-            "import 'package:flutter/material.dart';\\nimport 'package:flutter/services.dart';")
+            "import 'package:flutter/material.dart';\nimport 'package:flutter/services.dart';")
     replace(app_dart, "home: widget.home ?? const RootGate(),",
             "home: widget.home ?? const _RiftLabWorkspace(),")
     with app_dart.open("a", encoding="utf-8") as out:
