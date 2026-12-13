@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Materialize a pinned Kiko host for the RiftLab Agent migration; never alters main."""
+import argparse
+import base64
+import pathlib
+import re
+import shutil
+import subprocess
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+KIKO_URL = "https://github.com/xbu080675-creator/dsh-Go-Kiko.git"
+KIKO_REV = "5f8d072ea3cc605270a377f5a484d5458d995bd1"
+
+def replace(path, old, new):
+    text = path.read_text(encoding="utf-8")
+    if text.count(old) != 1:
+        raise RuntimeError(f"Expected exactly one migration anchor in {path}: {old}")
+    path.write_text(text.replace(old, new), encoding="utf-8")
+
+def run(*args, cwd=None):
+    subprocess.run(args, cwd=cwd, check=True)
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("destination", type=pathlib.Path, help="New empty directory outside the RiftLab source tree")
+    args = parser.parse_args()
+    dest = args.destination.resolve()
+    if dest.exists() or dest == ROOT or ROOT in dest.parents:
+        parser.error("Choose a new, nonexistent directory outside RiftLab")
+    run("git", "init", str(dest))
+    run("git", "remote", "add", "origin", KIKO_URL, cwd=dest)
+    run("git", "fetch", "--depth=1", "origin", KIKO_REV, cwd=dest)
+    run("git", "checkout", "--detach", "FETCH_HEAD", cwd=dest)
+    actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=dest, text=True).strip()
+    if actual != KIKO_REV:
+        raise RuntimeError("Unexpected host revision")
+    android = dest / "app/android"
+    module = android / "riftlab_engine"
+    shutil.copytree(ROOT / "app/src/main", module / "src/main")
+    # Use the original source dependencies, preserving the native data plane and assets.
+    original = (ROOT / "app/build.gradle.kts").read_text(encoding="utf-8")
+    dependencies = original[original.index("dependencies {"):].split("\n// dev.94:")[0].strip()
+    gradle = '''plugins {
+    id("com.android.library")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+android {
+    namespace = "com.riftlab.app"
+    compileSdk = 36
+    defaultConfig {
+        minSdk = 28
+        buildConfigField("String", "VERSION_NAME", "\\"agent-migration\\"")
+        buildConfigField("int", "VERSION_CODE", "94")
+        buildConfigField("String", "GITHUB_ACCELERATOR_BASE_URLS", "\\"\\"")
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+'''
+    (module / "build.gradle.kts").write_text(gradle + "\n" + dependencies + "\n", encoding="utf-8")
+    icon = module / "src/main/icon/riftlab_launcher.webp.b64"
+    if icon.exists():
+        target = module / "src/main/res/drawable-nodpi/ic_launcher_riftlab.webp"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(icon.read_text()))
+    # Explicitly retain only required permissions and native components; the Flutter host owns
+    # launcher, app identity, signing, theme, and updates. Do not merge the old launcher.
+    manifest = module / "src/main/AndroidManifest.xml"
+    manifest.write_text('''<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <application>
+        <uses-native-library android:name="libvndksupport.so" android:required="false"/>
+        <uses-native-library android:name="libOpenCL.so" android:required="false"/>
+        <activity android:name="com.riftlab.app.ui.EntityDetailActivity" android:exported="false" android:theme="@style/Theme.RiftLab"/>
+        <service android:name="com.riftlab.app.overlay.RiftOverlayService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started esports match overlay"/>
+        </service>
+    </application>
+</manifest>
+''', encoding="utf-8")
+    settings = android / "settings.gradle.kts"
+    replace(settings, '    id("com.android.application") version "9.1.0" apply false',
+            '    id("com.android.application") version "9.1.0" apply false\n    id("com.android.library") version "9.1.0" apply false\n    id("org.jetbrains.kotlin.plugin.compose") version "2.4.0" apply false')
+    replace(settings, 'include(":app")', 'include(":app")\ninclude(":riftlab_engine")')
+    host_gradle = android / "app/build.gradle.kts"
+    replace(host_gradle, 'applicationId = "io.github.ccch1mneyyy.dsh_app"', 'applicationId = "com.riftlab.app.agent"')
+    replace(host_gradle, '        minSdk = 26', '        minSdk = 28')
+    replace(host_gradle, 'else -> "DSH Go"', 'else -> "RiftLab Agent"')
+    replace(host_gradle, 'dependencies {', 'dependencies {\n    implementation(project(":riftlab_engine"))')
+    # Register read-only tools with the existing authenticated phone MCP transport, without
+    # accessibility or the foreground/UI execution path.
+    phone = android / "app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/PhoneControl.kt"
+    replace(phone, 'McpServer(PhoneToolCatalog.listJson(),', 'McpServer(PhoneToolCatalog.listJson() + com.riftlab.app.agent.RiftEsportsTools.catalog,')
+    replace(phone, 'if (call.name == DiagnosticsTool.NAME) PhoneCallWork({ call.run() })',
+            '''if (com.riftlab.app.agent.RiftEsportsTools.handles(call.name)) PhoneCallWork({
+            call.run { name, args, _ ->
+                try {
+                    ToolOutput(com.riftlab.app.agent.RiftEsportsTools.call(app, name, args))
+                } catch (e: Exception) {
+                    ToolOutput("RiftLab esports data unavailable: " + e.javaClass.simpleName, isError = true)
+                }
+            }
+        })
+        else if (call.name == DiagnosticsTool.NAME) PhoneCallWork({ call.run() })''')
+    print(f"Prepared pinned Flutter host at {dest}. This is a migration workspace, not a verified APK.")
+
+if __name__ == "__main__":
+    main()

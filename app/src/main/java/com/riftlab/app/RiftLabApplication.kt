@@ -35,44 +35,53 @@ class RiftLabApplication : Application(), ImageLoaderFactory {
     companion object {
         lateinit var appContext: android.content.Context
             private set
-    }
+        private val maintenanceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        @Volatile private var initialized = false
 
-    private val maintenanceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        /** Shared initialization for the legacy application and the embedded Flutter host. */
+        @Synchronized
+        fun initializeEngine(context: android.content.Context) {
+            if (initialized) return
+            appContext = context.applicationContext
+            RiotPersistedMirror.initialize(appContext)
+            MatchTimelineStore.initialize(appContext)
+            MatchLifecycleArchive.initialize(appContext)
+            TournamentEditionArchiveStore.initialize(appContext)
+            MatchTimelineCapture.start()
+            MatchLifecycleCapture.start()
+
+            // Local AI remains optional. Profile the device and restore only verified model-file state;
+            // no model is downloaded or enabled automatically at startup.
+            LocalAiCore.initialize(appContext)
+            LocalModelManager.initialize(appContext)
+
+            // Start the schedule target before the roster watcher so the first roster poll does not race
+            // an empty target and then sleep for a full minute. The watcher still retries quickly while
+            // the asynchronous schedule layer is warming up.
+            MatchSessionStore.ensureDataRunning()
+
+            // Global official starter lane. Social crawling/OCR is normalized upstream. Delivery mirrors
+            // are schema-checked, stale-for-this-match mirrors fall through to the next endpoint, and a
+            // persistent last-known-good payload protects confirmed rosters during temporary outages.
+            StartingRosterCenter.initialize(appContext)
+
+            // Cache pressure guard. Only cacheDir/externalCacheDir are eligible. Persistent archives,
+            // encrypted provider keys, user settings and downloaded local-AI models are never touched.
+            maintenanceScope.launch {
+                StorageCacheManager.trimIfNeeded(appContext)
+            }
+
+            TournamentEditionArchiveStore.ensureRunning()
+            QualificationCenterStore.ensureRunning()
+            ComprehensiveDataCenter.ensureRunning()
+            initialized = true
+        }
+
+    }
 
     override fun onCreate() {
         super.onCreate()
-        appContext = applicationContext
-        RiotPersistedMirror.initialize(this)
-        MatchTimelineStore.initialize(this)
-        MatchLifecycleArchive.initialize(this)
-        TournamentEditionArchiveStore.initialize(this)
-        MatchTimelineCapture.start()
-        MatchLifecycleCapture.start()
-
-        // Local AI remains optional. Profile the device and restore only verified model-file state;
-        // no model is downloaded or enabled automatically at startup.
-        LocalAiCore.initialize(this)
-        LocalModelManager.initialize(this)
-
-        // Start the schedule target before the roster watcher so the first roster poll does not race
-        // an empty target and then sleep for a full minute. The watcher still retries quickly while
-        // the asynchronous schedule layer is warming up.
-        MatchSessionStore.ensureDataRunning()
-
-        // Global official starter lane. Social crawling/OCR is normalized upstream. Delivery mirrors
-        // are schema-checked, stale-for-this-match mirrors fall through to the next endpoint, and a
-        // persistent last-known-good payload protects confirmed rosters during temporary outages.
-        StartingRosterCenter.initialize(this)
-
-        // Cache pressure guard. Only cacheDir/externalCacheDir are eligible. Persistent archives,
-        // encrypted provider keys, user settings and downloaded local-AI models are never touched.
-        maintenanceScope.launch {
-            StorageCacheManager.trimIfNeeded(this@RiftLabApplication)
-        }
-
-        TournamentEditionArchiveStore.ensureRunning()
-        QualificationCenterStore.ensureRunning()
-        ComprehensiveDataCenter.ensureRunning()
+        initializeEngine(this)
     }
 
     override fun newImageLoader(): ImageLoader = ImageLoader.Builder(this)
