@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-13T17:45:33+00:00",
+  "updatedAt": "2026-12-14T19:18:05+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -802,15 +802,15 @@
       ],
       "staff": [
         {
-          "name": "Rodrigo",
-          "realName": "Rodrigo Oliveira",
-          "role": "ASSISTANT_COACH",
+          "name": "Pad",
+          "realName": "Patrick Suckow-Breum",
+          "role": "HEAD_COACH",
           "source": "Riot LoL Global Contract Database (GCD)"
         },
         {
-          "name": "Perkz",
-          "realName": "Luka Perkovic",
-          "role": "HEAD_COACH",
+          "name": "Rodrigo",
+          "realName": "Rodrigo Oliveira",
+          "role": "ASSISTANT_COACH",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ]
