@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-14T19:18:05+00:00",
+  "updatedAt": "2026-12-15T23:08:30+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -804,6 +804,12 @@
         {
           "name": "Pad",
           "realName": "Patrick Suckow-Breum",
+          "role": "HEAD_COACH",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Mithy",
+          "realName": "Alfonso Aguirre Rodriguez",
           "role": "HEAD_COACH",
           "source": "Riot LoL Global Contract Database (GCD)"
         },
