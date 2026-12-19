@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T11:59:23Z",
+  "updatedAt": "2026-12-19T16:54:00Z",
   "sourceCount": 10,
   "freshEvidence": 0,
   "diagnostics": [
@@ -31,12 +31,12 @@
     "LCP: browser_stage=LCP: browser_posts=0 cached_media=0",
     "LCP: adapter=MATCH_TARGET_LINEUP ocr_budget posts=6/18 images_per_post<=2 timeout=10s basis=LINEUP_MEDIA_FALLBACK,LINEUP_MEDIA_FALLBACK,LINEUP_MEDIA_FALLBACK",
     "LCP: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng+chi_sim+jpn+kor psm=11 size=1080x1350->1080x1350 words=172 text='に | LCP2027 MADE FOR THIS | oO \\\\¢ ア 中 | 15 IE AI 四 | Qa と 1 cl LI 2 Fa レコ W 』 / na 站 i? JI I 대 rm H 1LI 1 Oo nl a. 그 De Ke) 쁘 | に 【 애 uu | = =} | roy 고] \" P= te | m 3} > reat Q [x | tm La fo} | i= | 2 띠 는 1 ㅁ ュ に 4 10 1 …'",
-    "LCP: trace teams=['IG', 'AL', 'WE', 'TT', 'T1', 'NS', 'TH', 'TL', 'GAM']",
+    "LCP: trace teams=['IG', 'AL', 'WE', 'TT', 'T1', 'NS', 'TH', 'C9', 'TL', 'GAM']",
     "LCP: trace line_roles={'MID': ['lane', 'Image']}",
     "LCP: trace column_roles={'left': {}, 'right': {}}",
     "LCP: trace lineups=[]",
     "LCP: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng+chi_sim+jpn+kor psm=11 size=1080x1350->1080x1350 words=172 text='に | LCP2027 MADE FOR THIS | oO \\\\¢ ア 中 | 15 IE AI 四 | Qa と 1 cl LI 2 Fa レコ W 』 / na 站 i? JI I 대 rm H 1LI 1 Oo nl a. 그 De Ke) 쁘 | に 【 애 uu | = =} | roy 고] \" P= te | m 3} > reat Q [x | tm La fo} | i= | 2 띠 는 1 ㅁ ュ に 4 10 1 …'",
-    "LCP: trace teams=['AL', 'WE', 'TT', 'NS', 'TH', 'TL', 'GAM']",
+    "LCP: trace teams=['AL', 'WE', 'TT', 'NS', 'TH', 'C9', 'TL', 'GAM']",
     "LCP: trace line_roles={'MID': ['lane', 'Image']}",
     "LCP: transport=x_syndication:posts=6",
     "LCP: post 2134245681737183237 roster parse incomplete",
@@ -75,7 +75,7 @@
     "BLG电子竞技俱乐部: trace ocr adapter=LPL_DAILY_ROSTER lang=eng+chi_sim psm=11 size=1600x1600->1600x1600 words=64 text='LRA GUE E GE DS WORLD ER SE GAMING i ee \\\\ q ~ a 4- 4 ix / \\\\ wal Indl Ui a. ( Aw Ot ee | [2 —— J — 202 HE RK oa = 总 决赛 et 冠军 y Oe Libel (CEN << RayNeo @& 4p = 2026 - Bde WORLDS SS 4 7 [ 为 信念 千 杯 条'",
     "BLG电子竞技俱乐部: trace ocr adapter=LPL_DAILY_ROSTER lang=eng+chi_sim psm=11 size=1920x1080->1920x1080 words=15 text='Dees erL ee fk inal SL an + Ble aa yer 4g 起 Ml pay'",
     "BLG电子竞技俱乐部: transport=browser:posts=1",
-    "JDG京东电子竞技俱乐部: fetch RuntimeError: weibo_all_routes_failed[mobile:empty | desktop:non_json:200:text/html | reader:reader:weibo.com/u/6174976862:empty;reader:m.weibo.cn/u/6174976862:HTTPError]",
+    "JDG京东电子竞技俱乐部: fetch RuntimeError: weibo_all_routes_failed[mobile:empty | desktop:non_json:200:text/html | reader:reader:weibo.com/u/6174976862:empty;reader:m.weibo.cn/u/6174976862:empty]",
     "NIP电子竞技俱乐部: fetch RuntimeError: weibo_all_routes_failed[mobile:empty | desktop:non_json:200:text/html | reader:reader:weibo.com/u/6420953344:empty;reader:m.weibo.cn/u/6420953344:empty]",
     "WE电子竞技俱乐部: fetch RuntimeError: weibo_all_routes_failed[mobile:empty | desktop:non_json:200:text/html | reader:reader:weibo.com/u/1869429662:empty;reader:m.weibo.cn/u/1869429662:empty]"
   ]
