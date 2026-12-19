@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T01:00:46Z",
+  "updatedAt": "2026-12-19T06:05:36Z",
   "sourceCount": 10,
   "freshEvidence": 0,
   "diagnostics": [
@@ -12,7 +12,7 @@
     "LCS: browser_stage=LCS: browser_posts=0 cached_media=0",
     "LCS: X_SYNDICATION RuntimeError: x_all_routes_failed[syndication:429:1.5s | syndication:429:3.0s | syndication:429:4.5s | x_reader_failed:x.com:empty,twitter.com:empty]",
     "LCP: browser_stage=LCP: browser_posts=0 cached_media=0",
-    "LCP: adapter=MATCH_TARGET_LINEUP ocr_budget posts=6/20 images_per_post<=2 timeout=10s basis=MATCH_TARGET_MEDIA,LOW_CONFIDENCE,LOW_CONFIDENCE",
+    "LCP: adapter=MATCH_TARGET_LINEUP ocr_budget posts=6/20 images_per_post<=2 timeout=10s basis=MATCH_TARGET_MEDIA,MATCH_TARGET_MEDIA,MATCH_TARGET_MEDIA",
     "LCP: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng+chi_sim+jpn+kor psm=11 size=1080x1350->1080x1350 words=183 text='| 뜨 | LCP 2027 MADE FOR THIS | oO WW A cr | ea | = 四 | | 기 ld F | 』 Et] i real と n NGL Fa レコ WW 7 [ iD 11 iW N FACIE rm C H re Db) 1g」 Oo 10 ims Ke) 쁘 고 | 中 に o uu | コ 4H | 고] 10 o > d | | ps te | | 让 |m 3} oy < | foal […'",
     "LCP: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng+chi_sim+jpn+kor psm=11 size=1080x1350->1080x1350 words=183 text='| 뜨 | LCP 2027 MADE FOR THIS | oO WW A cr | ea | = 四 | | 기 ld F | 』 Et] i real と n NGL Fa レコ WW 7 [ iD 11 iW N FACIE rm C H re Db) 1g」 Oo 10 ims Ke) 쁘 고 | 中 に o uu | コ 4H | 고] 10 o > d | | ps te | | 让 |m 3} oy < | foal […'",
     "LCP: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng+chi_sim+jpn+kor psm=11 size=1080x1350->1080x1350 words=183 text='| 뜨 | LCP 2027 MADE FOR THIS | oO WW A cr | ea | = 四 | | 기 ld F | 』 Et] i real と n NGL Fa レコ WW 7 [ iD 11 iW N FACIE rm C H re Db) 1g」 Oo 10 ims Ke) 쁘 고 | 中 に o uu | コ 4H | 고] 10 o > d | | ps te | | 让 |m 3} oy < | foal […'",
