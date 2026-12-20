@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dataset": "riftlab-lpl-team-directory",
-  "updatedAt": "2026-09-09T04:45:00Z",
+  "updatedAt": "2026-12-20T19:22:17Z",
   "refreshPolicy": {
     "appTtlMinutes": 30,
     "sourceMonitorHours": 3,
@@ -572,7 +572,7 @@
       ]
     },
     "WBG": {
-      "verifiedAt": "2026-09-09",
+      "verifiedAt": "2026-12-20",
       "management": [
         {
           "name": "KIM",
@@ -582,19 +582,9 @@
       ],
       "staff": [
         {
-          "name": "Shine",
-          "role": "HEAD_COACH",
-          "realName": "Shin Dong-wook"
-        },
-        {
           "name": "Clearlove",
           "role": "HEAD_COACH",
           "realName": "Ming Kai"
-        },
-        {
-          "name": "Tselin",
-          "role": "COACH",
-          "realName": "Zhao Zelin"
         },
         {
           "name": "Medusa",
@@ -614,6 +604,11 @@
           "type": "TEAM_OFFICIAL",
           "label": "WBG英雄联盟分部官方微博",
           "url": "https://weibo.com/tbgclub"
+        },
+        {
+          "type": "TEAM_OFFICIAL_AUTO",
+          "label": "WBG英雄联盟分部的微博_微博",
+          "url": "https://www.weibo.com/tbgclub"
         }
       ]
     },

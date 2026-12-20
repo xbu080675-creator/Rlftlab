@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "initialized": true,
   "initializedAt": "2026-09-09T02:02:31Z",
-  "lastRunAt": "2026-12-05T07:56:48Z",
+  "lastRunAt": "2026-12-20T19:22:17Z",
   "seen": {
     "AL": [],
     "BLG": [],
@@ -22,7 +22,9 @@
     "IG": [],
     "LNG": [],
     "NIP": [],
-    "WBG": [],
+    "WBG": [
+      "0019e18e6dc05f080aa75067"
+    ],
     "WE": []
   },
   "events": [
@@ -80,6 +82,20 @@
       "autoApplied": false,
       "changes": [],
       "needsReview": true
+    },
+    {
+      "id": "0019e18e6dc05f080aa75067",
+      "team": "WBG",
+      "detectedAt": "2026-12-20T19:22:17Z",
+      "title": "WBG英雄联盟分部的微博_微博",
+      "url": "https://www.weibo.com/tbgclub",
+      "published": "Wed, 16 Dec 2026 21:04:00 GMT",
+      "autoApplied": true,
+      "changes": [
+        "remove staff:Shine",
+        "remove staff:Tselin"
+      ],
+      "needsReview": false
     }
   ]
 }
