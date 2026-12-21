@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T17:11:17Z",
+  "updatedAt": "2026-12-21T23:41:11Z",
   "sourceCount": 10,
   "freshEvidence": 0,
   "diagnostics": [
@@ -36,7 +36,7 @@
     "LCP: trace column_roles={'left': {}, 'right': {}}",
     "LCP: trace lineups=[]",
     "LCP: trace ocr adapter=MATCH_TARGET_LINEUP lang=eng+chi_sim+jpn+kor psm=11 size=1080x1350->1080x1350 words=172 text='に | LCP2027 MADE FOR THIS | oO \\\\¢ ア 中 | 15 IE AI 四 | Qa と 1 cl LI 2 Fa レコ W 』 / na 站 i? JI I 대 rm H 1LI 1 Oo nl a. 그 De Ke) 쁘 | に 【 애 uu | = =} | roy 고] \" P= te | m 3} > reat Q [x | tm La fo} | i= | 2 띠 는 1 ㅁ ュ に 4 10 1 …'",
-    "LCP: trace teams=['AL', 'WE', 'TT', 'NS', 'TH', 'TL', 'GAM']",
+    "LCP: trace teams=['IG', 'AL', 'WE', 'TT', 'T1', 'NS', 'TH', 'TL', 'GAM']",
     "LCP: trace line_roles={'MID': ['lane', 'Image']}",
     "LCP: transport=x_syndication:posts=6",
     "LCP: post 2134245681737183237 roster parse incomplete",
@@ -44,7 +44,7 @@
     "LCP: post 2133512259330822460 roster parse incomplete",
     "LCP: post 2133512259330822460 roster parse incomplete",
     "LCP: post 2133512259330822460 roster parse incomplete",
-    "iG电子竞技俱乐部: fetch RuntimeError: weibo_all_routes_failed[mobile:empty | desktop:non_json:200:text/html | reader:reader:weibo.com/u/2099708877:ReadTimeout;reader:m.weibo.cn/u/2099708877:empty]",
+    "iG电子竞技俱乐部: fetch RuntimeError: weibo_all_routes_failed[mobile:empty | desktop:non_json:200:text/html | reader:reader:weibo.com/u/2099708877:empty;reader:m.weibo.cn/u/2099708877:empty]",
     "BLG电子竞技俱乐部: browser_stage=BLG电子竞技俱乐部: rejected_common_media=10",
     "BLG电子竞技俱乐部: browser_stage=BLG电子竞技俱乐部: rejected_common_media=10",
     "BLG电子竞技俱乐部: browser_stage=BLG电子竞技俱乐部: rejected_common_media=10",
