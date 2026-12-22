@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-21T10:37:04+00:00",
+  "updatedAt": "2026-12-22T10:15:50+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -2180,7 +2180,20 @@
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ],
-      "staff": []
+      "staff": [
+        {
+          "name": "Edward",
+          "realName": "Eduard Abgarian",
+          "role": "HEAD_COACH",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Karot",
+          "realName": "Alan Trochel",
+          "role": "ASSISTANT_COACH",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ]
     },
     "SHOPIFYREBELLION": {
       "name": "Shopify Rebellion",
@@ -2566,7 +2579,20 @@
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ],
-      "staff": []
+      "staff": [
+        {
+          "name": "Wadi",
+          "realName": "Wadi Benarbia",
+          "role": "HEAD_COACH",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Reha",
+          "realName": "Finaritra Rehareha Ramanana",
+          "role": "ASSISTANT_COACH",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ]
     },
     "THUNDERTALKGAMING": {
       "name": "THUNDER TALK GAMING",
