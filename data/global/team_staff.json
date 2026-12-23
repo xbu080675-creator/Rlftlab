@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-22T10:15:50+00:00",
+  "updatedAt": "2026-12-23T10:02:38+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -946,7 +946,20 @@
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ],
-      "staff": []
+      "staff": [
+        {
+          "name": "Guilhoto",
+          "realName": "André Pereira Guilhoto",
+          "role": "HEAD_COACH",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Rhuckz",
+          "realName": "Ruben Barbosa Neves",
+          "role": "ASSISTANT_COACH",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        }
+      ]
     },
     "GIANTXITERO": {
       "name": "Giantx Itero",
