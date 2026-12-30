@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T10:59:41+00:00",
+  "updatedAt": "2026-12-30T10:46:47+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -144,66 +144,6 @@
         }
       ]
     },
-    "BOOSTGATEESPORTS": {
-      "name": "Boostgate Esports",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "Boostgate Esports"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [
-        {
-          "name": "Boostgate Esports 官方战队联系人",
-          "realName": "talhareceparslan@gmail.com",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "DooMBuLL",
-          "realName": "Serhan Ata",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
-    },
-    "BUSHIDOWILDCATS": {
-      "name": "Bushido Wildcats",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "Bushido Wildcats"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [
-        {
-          "name": "Bushido Wildcats 官方战队联系人",
-          "realName": "holyphoenix@hotmail.com.tr",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "Astro",
-          "realName": "Aydın Efe Çalışkan",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        },
-        {
-          "name": "Pades",
-          "realName": "Serdar Padeş",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
-    },
     "CLOCKS": {
       "name": "Clocks",
       "short": "",
@@ -285,33 +225,6 @@
       ],
       "staff": []
     },
-    "DARKPASSAGE": {
-      "name": "Dark Passage",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "Dark Passage"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [
-        {
-          "name": "Dark Passage 官方战队联系人",
-          "realName": "ertug@dp-gaming.com",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "Real Homie",
-          "realName": "Emre Çolak",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
-    },
     "DEEPCROSSGAMING": {
       "name": "Deep Cross Gaming",
       "short": "DCG",
@@ -352,26 +265,6 @@
         }
       ],
       "staff": []
-    },
-    "DIAOZAROXESPORTS": {
-      "name": "DIA Ozarox Esports",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "DIA Ozarox Esports"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [],
-      "staff": [
-        {
-          "name": "Wuju",
-          "realName": "Mert Ali Kutbay",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
     },
     "DISGUISED": {
       "name": "Disguised",
@@ -1832,39 +1725,6 @@
       ],
       "staff": []
     },
-    "PCIFICESPORTS": {
-      "name": "PCIFIC Esports",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "PCIFIC Esports"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [
-        {
-          "name": "PCIFIC Esports 官方战队联系人",
-          "realName": "altanfirtina@pcific.com",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "Chonocleas",
-          "realName": "Berkay Özata",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        },
-        {
-          "name": "Zeus",
-          "realName": "Zeus Mora Corredera",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
-    },
     "REDCANIDSKALUNGA": {
       "name": "RED Canids Kalunga",
       "short": "",
@@ -2128,33 +1988,6 @@
       ],
       "staff": []
     },
-    "SHARKATTACK": {
-      "name": "Shark Attack",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "Shark Attack"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [
-        {
-          "name": "Shark Attack 官方战队联系人",
-          "realName": "japone993@gmail.com",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "Twenty7",
-          "realName": "Efe Seytin",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
-    },
     "SHENZHENNINJASINPYJAMAS": {
       "name": "Shenzhen NINJAS IN PYJAMAS",
       "short": "",
@@ -2303,33 +2136,6 @@
         {
           "name": "Dandan",
           "realName": "Danny Le Comte",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
-    },
-    "SUESPORTS": {
-      "name": "SU Esports",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "SU Esports"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [
-        {
-          "name": "SU Esports 官方战队联系人",
-          "realName": "bahadirpolat@windowslive.com",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "Basei",
-          "realName": "Ömer ONAY",
           "role": "COACH",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
@@ -2499,39 +2305,6 @@
         }
       ],
       "staff": []
-    },
-    "TEAMPHOENIX": {
-      "name": "Team Phoenix",
-      "short": "",
-      "page": "",
-      "aliases": [
-        "Team Phoenix"
-      ],
-      "regions": [
-        "EMEA"
-      ],
-      "management": [
-        {
-          "name": "Team Phoenix 官方战队联系人",
-          "realName": "kaangr1967@gmail.com",
-          "role": "TEAM_CONTACT",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ],
-      "staff": [
-        {
-          "name": "Shiguro",
-          "realName": "Furkan Yürük",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        },
-        {
-          "name": "Çayır",
-          "realName": "Batuhan Çayır",
-          "role": "COACH",
-          "source": "Riot LoL Global Contract Database (GCD)"
-        }
-      ]
     },
     "TEAMSECRETWHALES": {
       "name": "Team Secret Whales",
