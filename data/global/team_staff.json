@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-01T11:06:51+00:00",
+  "updatedAt": "2027-01-02T10:24:49+00:00",
   "source": "Riot LoL Global Contract Database (GCD)",
   "officialSource": "https://competitiveops.riotgames.com/en-US/league-of-legends",
   "teams": {
@@ -1520,6 +1520,12 @@
           "realName": "Vasilis Voltis",
           "role": "HEAD_COACH",
           "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Gaax",
+          "realName": "Pablo Vegas Perez",
+          "role": "ASSISTANT_COACH",
+          "source": "Riot LoL Global Contract Database (GCD)"
         }
       ]
     },
@@ -2262,6 +2268,12 @@
           "name": "Nukeduck",
           "realName": "Erlend Våtevik Holm",
           "role": "HEAD_COACH",
+          "source": "Riot LoL Global Contract Database (GCD)"
+        },
+        {
+          "name": "Kamikaze",
+          "realName": "Óscar Pedrosa Gonzalez",
+          "role": "ASSISTANT_COACH",
           "source": "Riot LoL Global Contract Database (GCD)"
         }
       ]
